@@ -3,6 +3,9 @@
 // MVVM hook
 export { useDataState } from './common/hooks/useDataState';
 export { useCommandData } from './common/hooks/useCommandData';
+export { useOpFeedback } from './common/hooks/useOpFeedback';
+export { useCrudResource } from './common/hooks/useCrudResource';
+export type { CrudRepo, CrudOptions } from './common/hooks/useCrudResource';
 
 // State contract
 export type { AppState } from './common/state/AppState';
