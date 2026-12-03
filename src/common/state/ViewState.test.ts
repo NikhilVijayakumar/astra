@@ -38,3 +38,10 @@ describe('toViewState', () => {
     expect(toViewState({ ...base, state: StateType.COMPLETED, isSuccess: true, data: 7 })).toEqual({ status: 'ready', data: 7 });
   });
 });
+
+describe('toViewState errorCode (B1)', () => {
+  it('prefers structured errorCode over parsed text', () => {
+    const v = toViewState({ ...base, state: StateType.COMPLETED, isError: true, statusMessage: 'plain text', errorCode: 'conflict' });
+    expect(v.error).toEqual({ code: 'conflict', message: 'plain text' });
+  });
+});

@@ -16,4 +16,5 @@ export interface AppState<T> {
   status: HttpStatusCode | StateCode;
   statusMessage: string;
   data: T | null;
+  errorCode?: string;
 }

@@ -51,6 +51,7 @@ export function useDataState<T>(
         status: response.status,
         statusMessage: response.statusMessage,
         data: response.data ?? null,
+        errorCode: response.errorCode,
       }));
     } catch {
       if (!mountedRef.current || id !== latestRef.current) return;
@@ -63,6 +64,7 @@ export function useDataState<T>(
         status: HttpStatusCode.INTERNAL_SERVER_ERROR,
         statusMessage: options?.unexpectedErrorMessage ?? '',
         data: null,
+        errorCode: undefined,
       }));
     }
   };

@@ -25,10 +25,13 @@ export function parseError(input: string | { code?: string; message: string }): 
   return m ? { code: m[1], message: m[2] } : { code: undefined, message: text };
 }
 
+// A structured code from the transport wins; string parsing is the fallback.
+const withCode = (e: ViewError, code?: string): ViewError => (code ? { code, message: e.message } : e);
+
 /** Map an AppState to the plain view shape. Data is kept while loading. */
 export function toViewState<T>(state: AppState<T>): ViewState<T> {
   if (state.state === StateType.INIT) return { status: 'idle', data: state.data };
   if (state.state === StateType.LOADING) return { status: 'loading', data: state.data };
-  if (state.isError) return { status: 'error', data: null, error: parseError(state.statusMessage) };
+  if (state.isError) return { status: 'error', data: null, error: withCode(parseError(state.statusMessage), state.errorCode) };
   return { status: 'ready', data: state.data };
 }

@@ -50,9 +50,11 @@ export class IpcService implements ITransportService {
       this.onError?.(error);
       const message =
         error instanceof Error ? error.message : 'IPC invoke failed';
+      const code = (error as { code?: unknown } | null)?.code;
       const responseError: ResponseError = {
         status: HttpStatusCode.INTERNAL_SERVER_ERROR,
         statusMessage: message,
+        errorCode: typeof code === 'string' ? code : undefined,
       };
       return ServerResponse.error<T>(responseError);
     }
@@ -64,6 +66,11 @@ export class IpcService implements ITransportService {
     } catch {
       // silently discarded — fire-and-forget has no response path
     }
+  }
+
+  /** Subscribe to an event channel; returns unsubscribe. Alias of `receive`. */
+  on<T>(channel: string, listener: (data: T) => void): () => void {
+    return this.receive<T>(channel, listener);
   }
 
   receive<T>(

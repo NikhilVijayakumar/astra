@@ -4,6 +4,8 @@
 export { useDataState } from './common/hooks/useDataState';
 export { useCommandData } from './common/hooks/useCommandData';
 export { useOpFeedback } from './common/hooks/useOpFeedback';
+export { usePolledResource } from './common/hooks/usePolledResource';
+export type { PolledOptions } from './common/hooks/usePolledResource';
 export { useCrudResource } from './common/hooks/useCrudResource';
 export type { CrudRepo, CrudOptions } from './common/hooks/useCrudResource';
 
@@ -29,6 +31,7 @@ export { ServerResponse } from './common/repo/ServerResponse';
 
 // Repository layer — ELECTRON
 export { IpcService } from './common/repo/IpcService';
+export { createIpcRepository } from './common/repo/createIpcRepository';
 
 // Transport interface
 export type { ITransportService, Platform } from './common/repo/types';
