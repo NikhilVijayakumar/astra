@@ -27,17 +27,21 @@ export function useDataState<T>(
 
   const mountedRef = useRef(true);
   useEffect(() => {
+    mountedRef.current = true; // StrictMode remounts run cleanup then effect again
     return () => { mountedRef.current = false; };
   }, []);
+
+  const latestRef = useRef(0);
 
   const execute = async (
     apiCall: () => Promise<ServerResponse<T>>
   ) => {
+    const id = ++latestRef.current;
     setAppState((prev) => ({ ...prev, state: StateType.LOADING }));
 
     try {
       const response = await apiCall();
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || id !== latestRef.current) return;
 
       setAppState((prev) => ({
         ...prev,
@@ -49,7 +53,7 @@ export function useDataState<T>(
         data: response.data ?? null,
       }));
     } catch {
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || id !== latestRef.current) return;
 
       setAppState((prev) => ({
         ...prev,

@@ -2,10 +2,15 @@
 
 // MVVM hook
 export { useDataState } from './common/hooks/useDataState';
+export { useCommandData } from './common/hooks/useCommandData';
 
 // State contract
 export type { AppState } from './common/state/AppState';
 export { StateType, StateCode } from './common/state/AppState';
+
+// Plain view shapes (declared locally; no UI-library import)
+export { toViewState, parseError } from './common/state/ViewState';
+export type { ViewState, ViewStatus, ViewError, Snack } from './common/state/ViewState';
 
 // Conditional rendering
 export { default as AppStateHandler } from './common/components/organisms/AppStateHandler';
