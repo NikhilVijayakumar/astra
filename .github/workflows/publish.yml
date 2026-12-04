@@ -1,8 +1,12 @@
 name: Stage npm package
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - master
+  workflow_dispatch:
+concurrency:
+  group: npm-stage
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -21,14 +25,28 @@ jobs:
           cache: npm
       - name: Install npm with staged publishing support
         run: npm install --global npm@11.15.0
-      - name: Validate tag
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: node -e "if (process.env.RELEASE_TAG !== 'v' + require('./package.json').version) process.exit(1)"
-      - run: npm ci
-      - run: npm run lint
-      - run: npm test -- --run
-      - run: npm run build
-      - run: npm pack --dry-run
+      - name: Skip if this version is already published
+        id: version
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if out=$(npm view "@nikhilvijayakumar/astra@$V" version 2>&1); then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "@nikhilvijayakumar/astra@$V is already on npm; nothing to stage."
+          elif echo "$out" | grep -q E404; then
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$out"; exit 1
+          fi
+      - if: steps.version.outputs.published == 'false'
+        run: npm ci
+      - if: steps.version.outputs.published == 'false'
+        run: npm run lint
+      - if: steps.version.outputs.published == 'false'
+        run: npm test -- --run
+      - if: steps.version.outputs.published == 'false'
+        run: npm run build
+      - if: steps.version.outputs.published == 'false'
+        run: npm pack --dry-run
       - name: Stage package for approval
+        if: steps.version.outputs.published == 'false'
         run: npm stage publish --access public
