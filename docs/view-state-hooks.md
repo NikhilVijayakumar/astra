@@ -14,6 +14,10 @@ New, additive root exports. Astra declares its own plain shapes and imports no U
 | `useSequenceRunner(steps, { onComplete, autoStart })` | Ordered steps with retry; returns `{ stages, canRetry, retry, running, done }`; `retry` resumes at the first unfinished step |
 | `useSettingsForm({ get, check, save })` | Save allowed only after a check of exactly the current trimmed value |
 | `useLazyTranslations(loaders, initial)` | `{ translations, load(code) }`; cached, one in-flight load per code |
+| `stepState(done, total)`, `rollUp(states)` | `'todo' \| 'partial' \| 'done'` for a step and for a group; negatives count as 0 |
+| `diffFields(before, after)` | Rows `{ field, before, after, change }`; changed/added/removed first, `same` last |
+| `usePasteLoop({ check?, submit, initialReply? })` | Reply text is never cleared by the hook; returns `reply, onReplyChange, onCheck?, onSubmit, busy, findings, error, done` (`done` is `''` when submit returns no message) |
+| `useAsyncUrl(load, key)`, `useAsyncUrls(items, load)` | `src` strings for image views; stale drop, per-id cache, failed item keeps `src` undefined |
 | `createIpcRepository(prefix, { method: ['channel'] }, ipc?)` | `repo.method(...args)` invokes `prefix:channel` |
 | `IpcService.on(channel, listener)` | Subscribe; returns unsubscribe |
 | `ServerResponse.errorCode` | Set from a rejected IPC error's string `code` |

@@ -6,3 +6,5 @@ export * from './usePolledResource';
 export * from './useSequenceRunner';
 export * from './useSettingsForm';
 export * from './useLazyTranslations';
+export * from './usePasteLoop';
+export * from './useAsyncUrl';

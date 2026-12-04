@@ -9,6 +9,13 @@ export type { Stage, StageStatus, SequenceStep, SequenceOptions } from './common
 export { useSettingsForm } from './common/hooks/useSettingsForm';
 export type { SettingsFormOptions } from './common/hooks/useSettingsForm';
 export { useLazyTranslations } from './common/hooks/useLazyTranslations';
+export { usePasteLoop } from './common/hooks/usePasteLoop';
+export type { Finding, PasteLoopOptions } from './common/hooks/usePasteLoop';
+export { useAsyncUrl, useAsyncUrls } from './common/hooks/useAsyncUrl';
+export { stepState, rollUp } from './common/helpers/stepState';
+export type { StepState } from './common/helpers/stepState';
+export { diffFields } from './common/helpers/diffFields';
+export type { FieldDiffRow } from './common/helpers/diffFields';
 export { usePolledResource } from './common/hooks/usePolledResource';
 export type { PolledOptions } from './common/hooks/usePolledResource';
 export { useCrudResource } from './common/hooks/useCrudResource';
