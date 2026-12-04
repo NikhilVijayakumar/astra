@@ -34,7 +34,7 @@ describe('usePasteLoop', () => {
 
   it('busy guard and unmount safety', async () => {
     let release!: () => void;
-    const submit = vi.fn(() => new Promise<{}>((r) => { release = () => r({}); }));
+    const submit = vi.fn(() => new Promise<object>((r) => { release = () => r({}); }));
     const err = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { result, unmount } = renderHook(() => usePasteLoop({ submit }));
     act(() => { result.current.onSubmit(); result.current.onSubmit(); });

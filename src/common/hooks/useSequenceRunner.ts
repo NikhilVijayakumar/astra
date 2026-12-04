@@ -55,14 +55,14 @@ export function useSequenceRunner(steps: SequenceStep[], options: SequenceOption
     busy.current = false;
     setRunning(false);
     if (ok && !completed.current) { completed.current = true; live.current.options.onComplete?.(); }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- steps/options read through `live`
+  }, []); // steps/options are read through `live`
 
   useEffect(() => {
     mounted.current = true;
     if (live.current.options.autoStart !== false) void runFrom(0);
     return () => {
       mounted.current = false;
-      runId.current++;
+      runId.current++; // eslint-disable-line react-hooks/exhaustive-deps -- intentional: invalidate the in-flight run
       ctrl.current?.abort();
       busy.current = false;
     };

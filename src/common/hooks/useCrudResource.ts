@@ -84,7 +84,7 @@ export function useCrudResource<T>(repo: CrudRepo<T>, options: CrudOptions<T>) {
   };
   const onFieldChange = (name: string, value: string) => {
     setValues((v) => ({ ...v, [name]: value }));
-    setErrors((e) => { if (!(name in e)) return e; const { [name]: _drop, ...rest } = e; return rest; });
+    setErrors((e) => { if (!(name in e)) return e; const rest = { ...e }; delete rest[name]; return rest; });
   };
   const onCancelDialog = () => setDialogOpen(false);
 
