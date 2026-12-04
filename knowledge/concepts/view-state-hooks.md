@@ -1,0 +1,20 @@
+---
+type: Concept
+title: "View state and async hooks"
+description: "Draft overview of the plain view shapes and the hooks that produce them."
+status: draft
+generated: { by: anthropic/claude, at: "2026-12-04T00:00:00Z" }
+sources:
+  - id: source-1
+    resource: https://github.com/NikhilVijayakumar/astra/blob/develop/audit/ASTRA-SPEC.md
+---
+
+# View state and async hooks
+
+Astra declares its own plain shapes, `ViewState<T>` (`idle | loading | error | ready`, optional data and `{ code?, message }` error) and `Snack`, and imports no UI library; consumers agree on names and literal values only. `toViewState` maps `AppState`: INIT is idle, LOADING keeps data, COMPLETED with an error is error with null data, otherwise ready. A structured `errorCode` takes precedence over a code parsed from the message.
+
+`parseError` accepts an Electron-wrapped string, a bare `code: message`, plain text or an already split object. Codes are application defined: any lowercase snake_case token before the first colon is treated as a code, so plain text that happens to start that way is misread. No code yields `undefined`, never a placeholder.
+
+`useCommandData(fn, params)` returns a view state and a reload function. It reloads when `fn` identity or the JSON of `params` changes, so `fn` must be stable; `null` means idle. `useOpFeedback` holds snackbar, confirm target and busy flag. `useCrudResource` combines list loading, an add/edit dialog with validation and server field errors (`error.details.fields`), delete confirmation, messages supplied by the caller and reload on subscribed events; stale list responses and post-unmount updates are dropped. `usePolledResource` re-runs a loader while a predicate on the latest data holds. `createIpcRepository` maps method names to `prefix:channel` invocations over a shared or injected `IpcService`. `AppStateHandler` can keep rendering previous data during a reload.
+
+Subscribers passed to `useCrudResource` for reload events receive a listener to call; the source specification leaves this unspecified. No hook performs request cancellation.

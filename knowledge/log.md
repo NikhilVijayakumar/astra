@@ -10,3 +10,7 @@
 ## 2026-11-10
 
 - Added draft package distribution and staged release guidance to public API and build knowledge.
+
+## 2026-12-04
+
+- Added view state and async hook concept; updated async state and transports for the stale-load guard, error codes and event subscription.

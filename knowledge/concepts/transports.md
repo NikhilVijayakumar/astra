@@ -17,7 +17,7 @@ sources:
 
 # HTTP and IPC transports
 
-ApiService wraps Axios operations in ServerResponse objects, mapping response errors to their status, network failures to 0 and unexpected errors to 500. Its optional error callback can itself throw. getApiService caches by base URL, so later configuration for the same URL is not applied. IpcService wraps invoke results, exposes fire-and-forget send and a receive unsubscribe; the Electron preload bridge is consumer infrastructure. Verify bridge error and callback behavior for the specific runtime.
+ApiService wraps Axios operations in ServerResponse objects, mapping response errors to their status, network failures to 0 and unexpected errors to 500. Its optional error callback can itself throw. getApiService caches by base URL, so later configuration for the same URL is not applied. IpcService wraps invoke results, exposes fire-and-forget send and a receive unsubscribe (also available as `on`); a rejected invoke whose error has a string `code` yields a response with `errorCode` set, otherwise only the message is kept; the Electron preload bridge is consumer infrastructure. Verify bridge error and callback behavior for the specific runtime.
 
 ## Responses and transport limitations
 
