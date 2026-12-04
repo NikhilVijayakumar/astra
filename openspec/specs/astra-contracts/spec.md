@@ -109,3 +109,184 @@ The IPC service SHALL suppress send errors and return the bridge's unsubscribe f
 - **GIVEN** a bridge send operation that throws
 - **WHEN** the service sends a message
 - **THEN** the exception is suppressed
+
+### Requirement: View state mapping
+`toViewState` SHALL map INIT to idle, LOADING to loading with data retained, COMPLETED errors to error with null data and a parsed error, and other COMPLETED states to ready (`knowledge/concepts/view-state-hooks.md`).
+
+#### Scenario: Error without code
+- **GIVEN** a completed error whose message has no code
+- **WHEN** it is mapped
+- **THEN** the error message is preserved and the code is undefined.
+
+### Requirement: Command data loading
+`useCommandData` SHALL be idle for a null function, reload on function or parameter change, and ignore superseded or post-unmount responses.
+
+#### Scenario: Slow first response
+- **GIVEN** two overlapping loads
+- **WHEN** the first resolves last
+- **THEN** state shows the second result.
+
+### Requirement: CRUD resource
+`useCrudResource` SHALL validate before saving, keep the dialog open on failure, map server field errors, confirm deletes, report caller-supplied messages and reload after success or subscribed events.
+
+#### Scenario: Save fails with field errors
+- **GIVEN** a repository rejecting with `details.fields`
+- **WHEN** save runs
+- **THEN** the errors map into field errors and no generic save error is set.
+
+### Requirement: Polling
+`usePolledResource` SHALL poll only while its predicate holds and stop on unmount.
+
+#### Scenario: Predicate turns false
+- **GIVEN** a polling resource
+- **WHEN** the latest data fails the predicate
+- **THEN** no further loads are scheduled.
+
+### Requirement: Keep data on reload
+`AppStateHandler` SHALL, when `keepDataOnReload` is set, render previous successful data while loading.
+
+#### Scenario: Reload with data
+- **GIVEN** a LOADING state with successful data and the option set
+- **WHEN** the handler renders
+- **THEN** the content is shown instead of the loading view.
+
+### Requirement: Error parsing
+`parseError` SHALL split Electron-wrapped, bare or plain error text into an optional code and a message, never inventing a code (`knowledge/concepts/view-state-hooks.md`).
+
+#### Scenario: Wrapped error
+- **GIVEN** `Error invoking remote method 'x': Error: not_found: gone`
+- **WHEN** it is parsed
+- **THEN** the code is `not_found` and the message is `gone`.
+
+### Requirement: Structured IPC error code
+`IpcService.invoke` SHALL expose a rejected error's string `code` as `errorCode` on the response (`knowledge/concepts/transports.md`).
+
+#### Scenario: Coded rejection
+- **GIVEN** the bridge rejects with an error having `code`
+- **WHEN** invoke runs
+- **THEN** the response is an error with that `errorCode`.
+
+### Requirement: Event subscription
+`IpcService.on` SHALL subscribe to a channel and return an unsubscribe function.
+
+#### Scenario: Unsubscribe
+- **GIVEN** a subscription
+- **WHEN** the returned function is called
+- **THEN** the bridge unsubscribe is invoked.
+
+### Requirement: IPC repository factory
+`createIpcRepository` SHALL invoke `prefix:channel` with arguments passed through, using an injected transport when given.
+
+#### Scenario: Injected transport
+- **GIVEN** a repository built with a fake transport
+- **WHEN** a method is called with arguments
+- **THEN** the fake receives the prefixed channel and the same arguments.
+
+### Requirement: Sequence runner
+`useSequenceRunner` SHALL run steps in order, stop at the first failure leaving later steps pending, and resume at the failed step on retry (`knowledge/concepts/view-state-hooks.md`).
+
+#### Scenario: Retry after failure
+- **GIVEN** the second of three steps failed
+- **WHEN** retry runs and succeeds
+- **THEN** the first step is not rerun, all steps finish and completion fires once.
+
+### Requirement: Verified settings save
+`useSettingsForm` SHALL allow saving only after a successful check of exactly the current trimmed value.
+
+#### Scenario: Edit after check
+- **GIVEN** a verified value
+- **WHEN** the value is edited
+- **THEN** the check result is discarded and saving is disallowed.
+
+### Requirement: Lazy translations
+`useLazyTranslations` SHALL skip loaded codes, share concurrent loads and leave state unchanged on failure.
+
+#### Scenario: Retry after failed load
+- **GIVEN** a load that failed
+- **WHEN** the same code is loaded again and succeeds
+- **THEN** its bundle is added.
+
+### Requirement: Step state
+`stepState` SHALL return todo for a zero total, done when done reaches total, partial for progress below total, treating negatives as zero; `rollUp` SHALL combine states (`knowledge/concepts/view-state-hooks.md`).
+
+#### Scenario: Over-complete step
+- **GIVEN** done greater than total
+- **WHEN** `stepState` runs
+- **THEN** the result is done.
+
+### Requirement: Field diff
+`diffFields` SHALL list fields in first-seen order with changed, added and removed rows before unchanged rows.
+
+#### Scenario: Added and removed fields
+- **GIVEN** a key only in the new record and another only in the old record
+- **WHEN** they are diffed
+- **THEN** the rows are marked added and removed.
+
+### Requirement: Paste loop
+`usePasteLoop` SHALL never clear the reply, clear feedback when the reply is edited, ignore calls while busy, and surface a refusal message with any findings it carries (`knowledge/concepts/view-state-hooks.md`).
+
+#### Scenario: Refusal
+- **GIVEN** submit rejects
+- **WHEN** submit runs
+- **THEN** the error is set and the reply text is unchanged.
+
+### Requirement: Async image sources
+`useAsyncUrl` SHALL drop results for an older key, and `useAsyncUrls` SHALL cache per item id and leave a failed item without `src`.
+
+#### Scenario: Stale key
+- **GIVEN** a slow load for an old key
+- **WHEN** the key changes and the old load resolves last
+- **THEN** the newer result is shown.
+
+### Requirement: Terminal tabs
+`useTerminalTabs` SHALL buffer output until a view subscribes and replay it, drop output for closed ids, mark exited tabs without removing them, and select a neighbor when the active tab closes (`knowledge/concepts/view-state-hooks.md`).
+
+#### Scenario: Output before subscribe
+- **GIVEN** a started tab whose view has not subscribed
+- **WHEN** output arrives and the view subscribes
+- **THEN** the buffered output is written in order.
+
+#### Scenario: Start failure
+- **GIVEN** the transport rejects start
+- **WHEN** start runs
+- **THEN** an error is set and no tab is added.
+
+### Requirement: Job mapping
+`useJobs` SHALL map raw job states to running, done, failed or stopped, keep the last 60 lines, order newest first and count each job reaching an end state once after the initial list (`knowledge/concepts/view-state-hooks.md`).
+
+#### Scenario: Job finishes
+- **GIVEN** a running job
+- **WHEN** updates report it succeeded twice
+- **THEN** the finished count increases once.
+
+### Requirement: Service checks
+`useServiceChecks` SHALL start in checking when checking on mount, map a thrown check to disconnected with its message and drop superseded results per id.
+
+#### Scenario: Thrown check
+- **GIVEN** a check that throws
+- **WHEN** it runs
+- **THEN** the service is disconnected with the error message as detail.
+
+### Requirement: Filter state
+`useFilterState` SHALL keep a draft separate from applied filters, show chips only for non-empty applied values, and persist applied filters without throwing when storage fails (`knowledge/concepts/view-state-hooks.md`).
+
+#### Scenario: Storage failure
+- **GIVEN** storage rejects writes
+- **WHEN** save runs
+- **THEN** it returns not ok and nothing throws.
+
+### Requirement: Figure helpers
+`groupBy`, `topN`, `byDay`, `compact` and `usd` SHALL be pure, preserve documented ordering and format edge cases (`knowledge/concepts/view-state-hooks.md`).
+
+#### Scenario: Several rows per day
+- **GIVEN** rows with the same date
+- **WHEN** `byDay` runs
+- **THEN** their values are summed under one ascending label.
+
+### Requirement: Health rules
+`evaluateRules` SHALL not count unknown or not-applicable verdicts, exclude info rules from the score and return null when nothing is known.
+
+#### Scenario: Unknown only
+- **GIVEN** a row whose counted rules are all unknown
+- **WHEN** rules evaluate
+- **THEN** its score is null.

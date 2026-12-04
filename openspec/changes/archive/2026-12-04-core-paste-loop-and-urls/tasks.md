@@ -2,7 +2,7 @@
 
 - [x] Implement with tests.
 - [x] Update knowledge and docs; run `python scripts/verify_knowledge.py`.
-- [ ] Review and archive.
+- [x] Review and archive (self-review plus lint, tests, build and clean-consumer check; no independent review).
 
 ## Verification evidence
 

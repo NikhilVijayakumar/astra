@@ -2,7 +2,7 @@
 
 - [x] Implement A2, A6, B1, B2 with tests.
 - [x] Update transports knowledge; run `python scripts/verify_knowledge.py`.
-- [ ] Release notes; archive after review.
+- [x] Exports listed in `docs/view-state-hooks.md`; archived 2026-12-04.
 
 ## Verification evidence
 

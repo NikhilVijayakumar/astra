@@ -2,8 +2,8 @@
 
 - [x] Implement with tests against fake transports and sources.
 - [x] Update knowledge and docs; run `python scripts/verify_knowledge.py`.
-- [ ] Verify against a real terminal transport and job source when available.
-- [ ] Review and archive.
+- [ ] Open: verify against a real terminal transport and job source (archived with this outstanding).
+- [x] Review and archive (self-review plus lint, tests, build and clean-consumer check; no independent review).
 
 ## Verification evidence
 
