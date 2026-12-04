@@ -21,6 +21,10 @@ New, additive root exports. Astra declares its own plain shapes and imports no U
 | `useServiceChecks(checks, { checkOnMount })` | `{ services, check(id), checkAll() }`; one-shot, no polling; a throw becomes `disconnected` with the message |
 | `useJobs(source, labelOf?)` | `{ jobs, running, finished, stop }`; states mapped to `running/done/failed/stopped`, newest first, last 60 lines; `finished` counts jobs seen ending after the first list |
 | `useTerminalTabs(transport)` | Tabs, active id, buffered-then-replayed output via `subscribeFor(id)`, exit marking, neighbor selection on close; `TerminalTransport` is an interface only |
+| `useFilterState(initial, { storageKey?, describe? })` | Draft/applied filters: `draft, setDraft, reset, applied, apply, clear, remove, save, active, saved`; a stored value starts as applied; storage failures return `{ ok: false }` |
+| `groupBy`, `topN`, `byDay`, `compact`, `usd` | Pure figure helpers; `byDay`/`topN` output `{ label, value }` / `{ value }` items |
+| `evaluateRules(rows, rules, ctx)` | Health rules: `unknown`/`na` never count, `info` rules excluded from the percent score, `null` when nothing known; `failing(ruleId)`, `why(rowId, ruleId)` |
+| `useSettingsForm` `checksOf`/`summaryOf` | Optional mappers; return `checks` and `summary` from the check result |
 | `createIpcRepository(prefix, { method: ['channel'] }, ipc?)` | `repo.method(...args)` invokes `prefix:channel` |
 | `IpcService.on(channel, listener)` | Subscribe; returns unsubscribe |
 | `ServerResponse.errorCode` | Set from a rejected IPC error's string `code` |

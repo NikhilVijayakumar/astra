@@ -11,3 +11,4 @@ export * from './useAsyncUrl';
 export * from './useServiceChecks';
 export * from './useJobs';
 export * from './useTerminalTabs';
+export * from './useFilterState';

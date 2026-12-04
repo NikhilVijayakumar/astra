@@ -5,6 +5,10 @@ export interface SettingsFormOptions<TValue, TCheck> {
   get: () => Promise<TValue | null>;
   check: (value: TValue) => Promise<TCheck>;
   save: (value: TValue) => Promise<void>;
+  /** Optional: list individual check results from a check result. */
+  checksOf?: (result: TCheck) => Array<{ id: string; ok: boolean; message: string }>;
+  /** Optional: one-line summary of a check result. */
+  summaryOf?: (result: TCheck) => string;
 }
 
 const trimmed = <V,>(v: V): V => (typeof v === 'string' ? (v.trim() as V) : v);
@@ -64,5 +68,7 @@ export function useSettingsForm<TValue, TCheck>(opts: SettingsFormOptions<TValue
     }
   }, [canSave, checked]);
 
-  return { value, setValue, result, error, saved, canSave, verify, save };
+  const checks = result !== null ? opts.checksOf?.(result) : undefined;
+  const summary = result !== null ? opts.summaryOf?.(result) : undefined;
+  return { value, setValue, result, error, saved, canSave, verify, save, checks, summary };
 }

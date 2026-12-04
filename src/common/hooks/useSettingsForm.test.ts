@@ -52,3 +52,17 @@ describe('useSettingsForm', () => {
     expect(result.current.canSave).toBe(true);
   });
 });
+
+describe('useSettingsForm checks/summary mappers (F4)', () => {
+  it('derives checks and summary from the result', async () => {
+    const { result } = renderHook(() => useSettingsForm<string, { ok: boolean }>({
+      get: async () => 'v', check: async () => ({ ok: true }), save: async () => {},
+      checksOf: (r) => [{ id: 'c', ok: r.ok, message: 'm' }], summaryOf: () => 'all good',
+    }));
+    await waitFor(() => expect(result.current.value).toBe('v'));
+    expect(result.current.checks).toBeUndefined();
+    await act(() => result.current.verify());
+    expect(result.current.checks).toEqual([{ id: 'c', ok: true, message: 'm' }]);
+    expect(result.current.summary).toBe('all good');
+  });
+});
