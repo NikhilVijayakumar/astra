@@ -4,6 +4,11 @@
 export { useDataState } from './common/hooks/useDataState';
 export { useCommandData } from './common/hooks/useCommandData';
 export { useOpFeedback } from './common/hooks/useOpFeedback';
+export { useSequenceRunner } from './common/hooks/useSequenceRunner';
+export type { Stage, StageStatus, SequenceStep, SequenceOptions } from './common/hooks/useSequenceRunner';
+export { useSettingsForm } from './common/hooks/useSettingsForm';
+export type { SettingsFormOptions } from './common/hooks/useSettingsForm';
+export { useLazyTranslations } from './common/hooks/useLazyTranslations';
 export { usePolledResource } from './common/hooks/usePolledResource';
 export type { PolledOptions } from './common/hooks/usePolledResource';
 export { useCrudResource } from './common/hooks/useCrudResource';

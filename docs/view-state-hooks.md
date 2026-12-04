@@ -11,6 +11,9 @@ New, additive root exports. Astra declares its own plain shapes and imports no U
 | `useOpFeedback()` | Snackbar, confirm target, busy flag |
 | `useCrudResource(repo, options)` | List, add/edit dialog, validation, delete confirm, toast, reload events |
 | `usePolledResource(load, { intervalMs, whilst })` | Poll while `whilst(data)` |
+| `useSequenceRunner(steps, { onComplete, autoStart })` | Ordered steps with retry; returns `{ stages, canRetry, retry, running, done }`; `retry` resumes at the first unfinished step |
+| `useSettingsForm({ get, check, save })` | Save allowed only after a check of exactly the current trimmed value |
+| `useLazyTranslations(loaders, initial)` | `{ translations, load(code) }`; cached, one in-flight load per code |
 | `createIpcRepository(prefix, { method: ['channel'] }, ipc?)` | `repo.method(...args)` invokes `prefix:channel` |
 | `IpcService.on(channel, listener)` | Subscribe; returns unsubscribe |
 | `ServerResponse.errorCode` | Set from a rejected IPC error's string `code` |
