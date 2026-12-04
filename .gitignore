@@ -321,3 +321,5 @@ storybook-static/
 
 *.tgz
 /.playwright-mcp/
+/audit/
+/graphify-out/

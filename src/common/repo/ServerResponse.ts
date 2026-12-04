@@ -8,6 +8,7 @@ export class ServerResponse<T> {
   public status: HttpStatusCode = HttpStatusCode.INTERNAL_SERVER_ERROR;
   public statusMessage: string = '';
   public data?: T;
+  public errorCode?: string;
 
   private constructor() {}
 
@@ -27,6 +28,7 @@ export class ServerResponse<T> {
     instance.isError = true;
     instance.status = error.status;
     instance.statusMessage = error.statusMessage;
+    instance.errorCode = error.errorCode;
     return instance;
   }
 

@@ -14,6 +14,8 @@ export interface AppStateHandlerProps<T, S extends AppState<T> = AppState<T>> {
   loadingComponent?: ReactNode;
   errorComponent?: ReactNode;
   emptyComponent?: ReactNode;
+  /** While reloading, keep rendering the previous successful data instead of the loading view. */
+  keepDataOnReload?: boolean;
 }
 
 const AppStateHandler = <T, S extends AppState<T>>({
@@ -25,11 +27,12 @@ const AppStateHandler = <T, S extends AppState<T>>({
   loadingComponent,
   errorComponent,
   emptyComponent,
+  keepDataOnReload,
 }: AppStateHandlerProps<T, S>): ReactElement | null => {
   const { Loading, Error: ErrorComp, Empty } = useContext(AppStateContext);
   const { state, isError, isSuccess, data, status } = appState;
 
-  if (state === StateType.LOADING) {
+  if (state === StateType.LOADING && !(keepDataOnReload && isSuccess && data !== null)) {
     if (loadingComponent !== undefined) return <>{loadingComponent}</>;
     if (Loading) return <Loading />;
     return null;

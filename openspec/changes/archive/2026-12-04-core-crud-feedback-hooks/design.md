@@ -1,0 +1,3 @@
+# Design
+
+Hooks are pure React with no Node or Electron import. Shapes are declared locally in `src/common/state/ViewState.ts`. Stale and post-unmount results are dropped with a per-hook request counter and a mounted ref re-armed in effect setup. `useCommandData` composes `useDataState` and `toViewState`; `fn` identity is an effect dependency, so unstable inline functions reload every render (documented). `useCrudResource` keeps latest repo/options in a ref and reads `reloadOn` once on mount. Errors from repos may carry `details.fields` to populate field errors. No cancellation of underlying calls. No ADR needed.

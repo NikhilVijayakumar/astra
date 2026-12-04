@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import AppStateHandler from "./AppStateHandler";
 import { AppStateProvider } from "./AppStateContext";
 import { StateType, StateCode } from "../../state/AppState";
+import type { AppState } from "../../state/AppState";
 import { HttpStatusCode } from "../../state/HttpStatusCode";
 
 const TestProvider = ({ children }: { children: ReactNode }) => (
@@ -228,5 +229,17 @@ describe("AppStateHandler", () => {
 
     const { container } = render(<AppStateHandler appState={appState} />);
     expect(container.firstChild).toBeNull();
+  });
+});
+
+describe('AppStateHandler keepDataOnReload (B3)', () => {
+  const st = (state: StateType): AppState<string> => ({ state, isError: false, isSuccess: true, status: HttpStatusCode.SUCCESS, statusMessage: '', data: 'x' });
+  it('shows children while reloading when enabled', () => {
+    render(<AppStateHandler appState={st(StateType.LOADING)} loadingComponent={<p>spin</p>} keepDataOnReload><p>kept</p></AppStateHandler>);
+    expect(screen.getByText('kept')).toBeInTheDocument();
+  });
+  it('shows loading by default', () => {
+    render(<AppStateHandler appState={st(StateType.LOADING)} loadingComponent={<p>spin</p>}><p>kept</p></AppStateHandler>);
+    expect(screen.getByText('spin')).toBeInTheDocument();
   });
 });

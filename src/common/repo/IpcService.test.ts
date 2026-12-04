@@ -187,3 +187,25 @@ describe('IpcService', () => {
     });
   });
 });
+
+describe('IpcService structured errors and events (B1, B2)', () => {
+  it('copies error.code into errorCode', async () => {
+    (window as unknown as { electronAPI: unknown }).electronAPI = {
+      invoke: vi.fn().mockRejectedValue(Object.assign(new Error('nope'), { code: 'not_found' })),
+    };
+    const res = await new IpcService().invoke('x');
+    expect(res.isError).toBe(true);
+    expect(res.errorCode).toBe('not_found');
+    expect(res.statusMessage).toBe('nope');
+  });
+
+  it('on() subscribes and returns unsubscribe', () => {
+    const off = vi.fn();
+    const receive = vi.fn(() => off);
+    (window as unknown as { electronAPI: unknown }).electronAPI = { receive };
+    const un = new IpcService().on('evt', () => {});
+    expect(receive).toHaveBeenCalledWith('evt', expect.any(Function));
+    un();
+    expect(off).toHaveBeenCalled();
+  });
+});
