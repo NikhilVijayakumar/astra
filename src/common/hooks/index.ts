@@ -8,3 +8,6 @@ export * from './useSettingsForm';
 export * from './useLazyTranslations';
 export * from './usePasteLoop';
 export * from './useAsyncUrl';
+export * from './useServiceChecks';
+export * from './useJobs';
+export * from './useTerminalTabs';

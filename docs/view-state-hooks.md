@@ -18,6 +18,9 @@ New, additive root exports. Astra declares its own plain shapes and imports no U
 | `diffFields(before, after)` | Rows `{ field, before, after, change }`; changed/added/removed first, `same` last |
 | `usePasteLoop({ check?, submit, initialReply? })` | Reply text is never cleared by the hook; returns `reply, onReplyChange, onCheck?, onSubmit, busy, findings, error, done` (`done` is `''` when submit returns no message) |
 | `useAsyncUrl(load, key)`, `useAsyncUrls(items, load)` | `src` strings for image views; stale drop, per-id cache, failed item keeps `src` undefined |
+| `useServiceChecks(checks, { checkOnMount })` | `{ services, check(id), checkAll() }`; one-shot, no polling; a throw becomes `disconnected` with the message |
+| `useJobs(source, labelOf?)` | `{ jobs, running, finished, stop }`; states mapped to `running/done/failed/stopped`, newest first, last 60 lines; `finished` counts jobs seen ending after the first list |
+| `useTerminalTabs(transport)` | Tabs, active id, buffered-then-replayed output via `subscribeFor(id)`, exit marking, neighbor selection on close; `TerminalTransport` is an interface only |
 | `createIpcRepository(prefix, { method: ['channel'] }, ipc?)` | `repo.method(...args)` invokes `prefix:channel` |
 | `IpcService.on(channel, listener)` | Subscribe; returns unsubscribe |
 | `ServerResponse.errorCode` | Set from a rejected IPC error's string `code` |
