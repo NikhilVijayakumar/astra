@@ -1,0 +1,15 @@
+{
+  "framework": "astra",
+  "version": "1",
+  "rules": [
+    {"id": "renderer-no-node", "kind": "forbid", "severity": "action", "title": "Renderer reaches Node or Electron directly",
+     "recommendation": "Go through the preload bridge", "pattern": "from\\s+['\"](node:[\\w/]+|fs|path|child_process|electron)['\"]",
+     "include": ["src/renderer/**/*.ts", "src/renderer/**/*.tsx"], "exclude": ["src/renderer/**/*.test.*"]},
+    {"id": "view-not-repository", "kind": "forbid-import", "severity": "action", "aspect": "react-architecture", "title": "A view imports a repository",
+     "recommendation": "Reach the data through a view model", "from": ["**/view/**", "**/views/**"], "to": ["**/repo/**", "**/repository/**", "**/repositories/**"]},
+    {"id": "renderer-not-main", "kind": "forbid-import", "severity": "action", "aspect": "electron", "title": "The renderer imports main-process code",
+     "recommendation": "Cross processes through the preload bridge", "from": ["**/renderer/**"], "to": ["**/src/main/**", "src/main/**"]},
+    {"id": "no-import-cycles", "kind": "no-cycles", "severity": "attention", "aspect": "react-architecture", "title": "Files import each other",
+     "recommendation": "Move the shared part into its own module", "include": ["src/**"]}
+  ]
+}
